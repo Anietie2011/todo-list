@@ -1,0 +1,280 @@
+*{
+  margin: 0;
+  padding: 0;
+  font-family: 'poppins', sans-serif;
+  box-sizing: border-box;
+}
+.dark{
+  --main-color: #000000;
+  --baby-color: #ff5900;
+  --date-color: #ff5900;
+  --text-color: #cfcfcf;
+  --after-color: #cfcfcf;
+  --check-color: #5a5e68;
+  --hover-color: #e4e5e733;
+  --text-note: #ed460a;
+  --fs-color: #000000;
+  --gray-color: #ed0a15;
+}
+:root{
+  --main-color: #ffffff;
+  --baby-color: #a12727;
+  --text-color: #a02727;
+  --date-color: #a12727a3;
+  --after-color: #cfcfcf;
+  --check-color: #ebadad;
+  --hover-color: #777b8833;
+  --text-note: #a12727;
+  --fs-color: #ffffff;
+  --gray-color: #595858;
+}
+html::-webkit-scrollbar{
+  display: none;
+}
+body{
+  background: var(--main-color);
+  transition: background 0.25s;
+}
+.container{
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  background:var(--main-color);
+  transition: background 0.25s;
+}
+.container::selection{
+  background-color: var(--baby-color);
+  color: var(--check-color);
+}
+input::placeholder{
+  color: hsl(from var(--baby-color) h s l  / 0.45);
+}
+.todo-app{
+  width: 100%;
+  max-width: 540px;
+  background: main;
+  margin: 100px auto 20px;
+  padding: 40px 30px 70px;
+  border-radius: 10px;
+  color: var(--text-color);
+}
+.todo-app h1{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--baby-color);
+  font-size: 3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-align: center;
+  transition: all 0.25s;
+}
+.row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border-radius: 40px;
+  padding-left: 20px;
+  margin-bottom: 25px;
+  position: relative;
+  border: 2px solid var(--text-color);
+}
+input[type ="text"]{
+  box-sizing: border-box;
+  padding: 12px 20px;
+  width: 49%;
+  background: transparent;
+  border: none;
+  border-top-left-radius: 40px;
+  border-bottom-left-radius: 40px;
+  border-top-right-radius: px;
+  font: inherit;
+  color: var(--text-color);
+  caret-color: var(--baby-color);
+  outline: none;
+  transition: all 0.25s;
+}
+
+li div{
+  margin-top: 5px;
+  font-size: 14px;
+  color: var(--date-color);
+  cursor: auto;
+}
+li.checked div{
+  color: var(--check-color);
+}
+input[type ="date"]{
+  color: hsl(from var(--baby-color) h s l  / 0.45);
+  background: transparent;
+  position: absolute;
+  padding: 13px 20px;
+  right: 95px;
+  outline: none;
+  border: none;
+  cursor: text;
+}
+button{
+  position: absolute;
+  top: 0;
+  right: 0px;
+  background-color: var(--baby-color);
+  height: 100%;
+  padding: 0 40px;
+  border: none;
+  border-radius: 40px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--main-color);
+  cursor: pointer;
+  transition: all 0.25s;
+  user-select: none;
+}
+ul li{
+  width: 90%;
+  list-style: none;
+  font-size: 17px;
+  padding: 12px 8px 12px 50px;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.25s;
+}
+ul li::before{
+  content: '';
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  border-radius: 50px;
+  border: 2px solid var(--baby-color);
+  top: 8px;
+  left: 8px;
+  transition: all 0.25s;
+}
+ul li.checked {
+  color: var(--check-color);
+  text-decoration: line-through;
+  transition: all 0.25s;
+}
+ul li.checked::before{
+  background-color: var(--baby-color);
+}
+ul li.checked::after{
+  content: '';
+  position: absolute;
+  height: 6px;
+  width: 12px;
+  border: 2px solid var(--after-color);
+  border-top: none;
+  border-right: none;
+  top: 15px;
+  left: 13px;
+  transform: rotateZ(-50deg);
+  transition: all 0.25s;
+}
+ul li span{
+  position: absolute;
+  right: -10%;
+  top: 5px;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  color: var(--baby-color);
+  line-height: 40px;
+  text-align: center;
+  border-radius: 50px;
+}
+ul li span:hover{
+  background: var(--hover-color);
+}
+.theme-container{
+  margin-top: -80px;
+  right: 60px;
+  position: absolute;
+  background-color: var(--hover-color);
+  width: 50px;
+  border-radius: 50px;
+  text-align: left;
+  font-size: 20px;
+  padding-bottom: 2px;
+  cursor: pointer;
+  user-select: none;
+}
+.theme{
+  cursor: pointer;
+  position: relative;
+}
+#notification{
+  position: absolute;
+  bottom: 20px;
+  right: 30px;
+  z-index: 2;
+}
+.not{
+  background-color: var(--fs-color);
+  height: 40px;
+  width: 280px;
+  box-shadow: 3px 1px 5px var(--gray-color);
+  padding: 10px;
+  padding-bottom: 10px;
+  color: var(--text-note);
+  transform: translateX(100%);
+  animation: movein 0.5s linear forwards;
+}
+.head{
+  position: sticky;
+  top: 0;
+  background-color: var(--main-color);
+  z-index: 1;
+}
+@keyframes movein{
+  100%{
+    transform: translateX(0%);
+  }
+}
+.not::after{
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--text-note);
+  animation: animate 3s linear forwards;
+}
+@keyframes animate{
+  100%{
+    width: 0;
+  }
+}
+
+@media(max-width: 500px){
+  button{
+    width: 100%;
+    top: 50px;
+    padding: 15px;
+    height: auto;
+  }
+  h1{
+    margin-top: 50px;
+    font-size: 15vw;
+  }
+  ul{
+    margin-top: 80px;
+  }
+  .todo-app{
+    margin-top: 0px;
+  }
+  .theme-container{
+    width: 50px;
+    top: 100px;
+    right: 30px;
+    font-size: 20px;
+  }
+  input[type ="text"]{
+    width: 70%;
+  }
+  input[type ="date"]{
+    right: -50px;
+  }
+}

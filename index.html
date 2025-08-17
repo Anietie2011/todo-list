@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="todo.css">
+  <link rel="shortcut icon" href="ff.jpeg" type="image/x-icon">
+  <script src="todo.js" defer></script>
+  <title>Todo List</title>
+</head>
+<body id="main">
+  <div class="container">
+    <div id="notification"></div>
+    <div class="theme-container" onclick="themeChange();"><span class="theme">⚪</span></div>
+    <div class="todo-app">
+      <div class="head">
+        <h1>Todo List</h1>
+        <div class="row">
+          <input type="text" id="input-box" placeholder="add new todo" autocomplete="off" onkeydown="enterTodo(event);">
+          <input type="date" id="date">
+          <button onclick="addTodo();">ADD</button>
+        </div>
+      </div>
+      <ul id="list-container">
+        <!--<li class="checked">Task 1</li>
+        <li>Task 1</li>
+        <li>Task 1</li>-->
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
